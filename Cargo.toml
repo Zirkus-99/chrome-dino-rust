@@ -1,0 +1,30 @@
+[package]
+name = "chrome-dino-rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bevy = "0.12"
+rand = "0.8"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[[bin]]
+name = "simple-test"
+path = "src/simple_test.rs"
